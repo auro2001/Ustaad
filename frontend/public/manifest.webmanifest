@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Ustaad: voice assistant for field technicians",
+  "short_name": "Ustaad",
+  "description": "Ask about a machine fault by voice in Hindi, Tamil, English or a mix. Ustaad answers from manuals, tickets and confirmed field fixes, raises work orders and learns every fix.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#182027",
+  "theme_color": "#182027",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start talking",
+      "short_name": "Talk",
+      "description": "Open Ustaad and start a voice session",
+      "url": "/?source=pwa&action=talk",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

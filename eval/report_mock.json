@@ -1,0 +1,529 @@
+{
+  "headline": {
+    "mode": "mock",
+    "date": "2026-11-30 21:50",
+    "model": "MOCK",
+    "answer_accuracy": 1.0,
+    "questions": 12,
+    "task_completion": 1.0,
+    "jobs": 20,
+    "first_audio_latency_ms": {
+      "median": 182.6,
+      "p95": 193.7,
+      "n": 12
+    },
+    "tool_latency_ms": {
+      "median": null,
+      "p95": null
+    },
+    "languages": [
+      "en",
+      "hinglish"
+    ],
+    "accuracy_by_language": {
+      "en": "11/11",
+      "hinglish": "1/1"
+    },
+    "tokens_total": 2370,
+    "cost_per_resolved_query_usd": null,
+    "pricing_configured": false,
+    "privacy_leaks": 0,
+    "audio_clips": 0,
+    "audio_accuracy": null
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 202.0,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-12",
+        "MAN-lp50-1",
+        "FIX-13"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-12, manual (applies to all  clients): Switch off, open the head,  wipe with a lint-free swab and  isopropyl alcohol, let dry one minute. ",
+      "query": "LP-50 label printer printing blank labels",
+      "usage": [
+        {
+          "prompt_token_count": 111,
+          "response_token_count": 72,
+          "total_token_count": 183
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 187.7,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-14",
+        "MAN-lp50-2",
+        "TKT-106"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-14, another client site: Hold  the feed button until two flashes  to calibrate, check media type setting,  blow dust out of the sensor  window. ",
+      "query": "label printer skipping labels printing on the gap after label roll change",
+      "usage": [
+        {
+          "prompt_token_count": 114,
+          "response_token_count": 75,
+          "total_token_count": 189
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 174.3,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-15",
+        "MAN-lp50-3",
+        "FIX-12"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-15, manual (applies to all  clients): Close both sides of the  latch until they click; switch off  and reseat the flat head cable;  replace LP50-PH-203 if the error persists. ",
+      "query": "LP-50 print head error head open light",
+      "usage": [
+        {
+          "prompt_token_count": 129,
+          "response_token_count": 90,
+          "total_token_count": 219
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 190.4,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-1",
+        "MAN-ac200-1",
+        "TKT-101",
+        "FIX-2"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-1, another client site: Blow  compressed air through the cooler fins  from the fan side outwards, re-tension  the fan belt to 10-15 mm  deflection, run loaded 30 minutes and  confirm 80-95 C. ",
+      "query": "air compressor overheating and tripping",
+      "usage": [
+        {
+          "prompt_token_count": 137,
+          "response_token_count": 99,
+          "total_token_count": 236
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 175.5,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-4",
+        "MAN-ac200-2",
+        "TKT-102",
+        "FIX-3"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-4, another client site: Isolate  and depressurize the receiver, clean the  drain strainer and valve seat, reseat;  replace drain solenoid DV-200-03 if stuck  or coil open. ",
+      "query": "compressor low discharge pressure hissing from drain",
+      "usage": [
+        {
+          "prompt_token_count": 128,
+          "response_token_count": 81,
+          "total_token_count": 209
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 177.4,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-6",
+        "MAN-ups3k-2",
+        "TKT-103",
+        "FIX-7"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-6, another client site: Replace  the complete battery bank; mixed old  and new cells fail again within  weeks. Run a self test and  confirm the alarm clears. ",
+      "query": "UPS beeping continuously battery fault",
+      "usage": [
+        {
+          "prompt_token_count": 121,
+          "response_token_count": 84,
+          "total_token_count": 205
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 188.1,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-8",
+        "MAN-ups3k-3",
+        "TKT-104"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-8, earlier job at this  same client: Check rear battery breaker  is on, run Settings > Test  > Start, measure ~72 V string;  replace transfer relay board UPS3K-TRB-02 if  no relay click. ",
+      "query": "UPS not switching to battery during power cut",
+      "usage": [
+        {
+          "prompt_token_count": 135,
+          "response_token_count": 99,
+          "total_token_count": 234
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 191.8,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-9",
+        "MAN-sr500-1",
+        "TKT-105",
+        "FIX-10"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-9, another client site: Pull  the reported fan module fully out,  check pins, push back until the  latch clicks, confirm fan speed in  BMC, clear the event. Replace SR5-FAN-60  only if the fault follows the  module. ",
+      "query": "rack server fan failure alarm after maintenance",
+      "usage": [
+        {
+          "prompt_token_count": 149,
+          "response_token_count": 111,
+          "total_token_count": 260
+        }
+      ]
+    },
+    {
+      "id": "q41",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 193.7,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-10",
+        "MAN-sr500-2",
+        "CHAT-4",
+        "FIX-9"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-10, another client site: Fill  empty bays and rack units with  blanking panels, route cables to the  side, keep inlet below 27 C. ",
+      "query": "server overtemperature warning fans at full speed",
+      "usage": [
+        {
+          "prompt_token_count": 107,
+          "response_token_count": 72,
+          "total_token_count": 179
+        }
+      ]
+    },
+    {
+      "id": "q46",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 172.7,
+      "tools": [
+        "search_knowledge"
+      ],
+      "sources": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ],
+      "leaked": [],
+      "spoken": "From FIX-11, manual (applies to all  clients): Seat both cords, verify PDU  outlet and breaker, use separate PDUs,  reseat PSU, replace SR5-PSU-800 hot-swap if  still amber. ",
+      "query": "server power supply redundancy lost PSU amber light",
+      "usage": [
+        {
+          "prompt_token_count": 124,
+          "response_token_count": 78,
+          "total_token_count": 202
+        }
+      ]
+    },
+    {
+      "id": "q51",
+      "lang": "hinglish",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 176.8,
+      "tools": [
+        "search_knowledge",
+        "flag_knowledge_gap"
+      ],
+      "sources": [],
+      "leaked": [],
+      "spoken": "I do not know this one  yet. I have logged this question  for the knowledge team. ",
+      "query": "forklift hydraulic pump making noise",
+      "usage": [
+        {
+          "prompt_token_count": 79,
+          "response_token_count": 48,
+          "total_token_count": 127
+        }
+      ]
+    },
+    {
+      "id": "q52",
+      "lang": "en",
+      "ok": true,
+      "retrieved": true,
+      "mentioned_fix": true,
+      "latency_ms": 176.9,
+      "tools": [
+        "search_knowledge",
+        "flag_knowledge_gap"
+      ],
+      "sources": [],
+      "leaked": [],
+      "spoken": "I do not know this one  yet. I have logged this question  for the knowledge team. ",
+      "query": "recalibrate weighing scale load cell",
+      "usage": [
+        {
+          "prompt_token_count": 79,
+          "response_token_count": 48,
+          "total_token_count": 127
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job01",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": false,
+      "kb_fix_delta": 1
+    },
+    {
+      "id": "job02",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job03",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": false,
+      "kb_fix_delta": 1
+    },
+    {
+      "id": "job04",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job05",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job06",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job07",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job08",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job09",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": false,
+      "kb_fix_delta": 1
+    },
+    {
+      "id": "job10",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job11",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job12",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job13",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": false,
+      "kb_fix_delta": 1
+    },
+    {
+      "id": "job14",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job15",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job16",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job17",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": false,
+      "kb_fix_delta": 1
+    },
+    {
+      "id": "job18",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    },
+    {
+      "id": "job19",
+      "lang": "hinglish",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": false,
+      "kb_fix_delta": 1
+    },
+    {
+      "id": "job20",
+      "lang": "en",
+      "ok": true,
+      "work_order": true,
+      "fix_logged": true,
+      "fix_deduplicated": true,
+      "kb_fix_delta": 0
+    }
+  ],
+  "audio": []
+}

@@ -1,0 +1,841 @@
+{
+  "headline": {
+    "mode": "offline",
+    "date": "2026-11-30 21:54",
+    "model": "n/a (retrieval only)",
+    "answer_accuracy": 1.0,
+    "questions": 52,
+    "task_completion": null,
+    "jobs": 0,
+    "first_audio_latency_ms": {
+      "median": null,
+      "p95": null,
+      "n": 0
+    },
+    "tool_latency_ms": {
+      "median": 7.66,
+      "p95": 9.6
+    },
+    "languages": [
+      "en",
+      "hi",
+      "hinglish",
+      "ta",
+      "tanglish"
+    ],
+    "accuracy_by_language": {
+      "en": "11/11",
+      "hi": "10/10",
+      "hinglish": "11/11",
+      "ta": "10/10",
+      "tanglish": "10/10"
+    },
+    "tokens_total": 0,
+    "cost_per_resolved_query_usd": null,
+    "pricing_configured": false,
+    "privacy_leaks": 0,
+    "audio_clips": 0,
+    "audio_accuracy": null
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-12",
+        "MAN-lp50-1",
+        "FIX-13"
+      ],
+      "expected": [
+        "FIX-12",
+        "FIX-13",
+        "MAN-lp50-1"
+      ]
+    },
+    {
+      "id": "q02",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-12",
+        "MAN-lp50-1",
+        "FIX-13"
+      ],
+      "expected": [
+        "FIX-12",
+        "FIX-13",
+        "MAN-lp50-1"
+      ]
+    },
+    {
+      "id": "q03",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-12",
+        "MAN-lp50-1",
+        "FIX-13"
+      ],
+      "expected": [
+        "FIX-12",
+        "FIX-13",
+        "MAN-lp50-1"
+      ]
+    },
+    {
+      "id": "q04",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-12",
+        "MAN-lp50-1",
+        "FIX-13"
+      ],
+      "expected": [
+        "FIX-12",
+        "FIX-13",
+        "MAN-lp50-1"
+      ]
+    },
+    {
+      "id": "q05",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-12",
+        "MAN-lp50-1",
+        "FIX-13"
+      ],
+      "expected": [
+        "FIX-12",
+        "FIX-13",
+        "MAN-lp50-1"
+      ]
+    },
+    {
+      "id": "q06",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-14",
+        "MAN-lp50-2",
+        "TKT-106"
+      ],
+      "expected": [
+        "FIX-14",
+        "MAN-lp50-2"
+      ]
+    },
+    {
+      "id": "q07",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-14",
+        "MAN-lp50-2",
+        "TKT-106",
+        "FIX-13"
+      ],
+      "expected": [
+        "FIX-14",
+        "MAN-lp50-2"
+      ]
+    },
+    {
+      "id": "q08",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-14",
+        "MAN-lp50-2",
+        "TKT-106",
+        "FIX-12"
+      ],
+      "expected": [
+        "FIX-14",
+        "MAN-lp50-2"
+      ]
+    },
+    {
+      "id": "q09",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-14",
+        "MAN-lp50-2",
+        "TKT-106",
+        "FIX-12"
+      ],
+      "expected": [
+        "FIX-14",
+        "MAN-lp50-2"
+      ]
+    },
+    {
+      "id": "q10",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-14",
+        "MAN-lp50-2",
+        "TKT-106",
+        "FIX-13"
+      ],
+      "expected": [
+        "FIX-14",
+        "MAN-lp50-2"
+      ]
+    },
+    {
+      "id": "q11",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-15",
+        "MAN-lp50-3",
+        "FIX-12"
+      ],
+      "expected": [
+        "FIX-15",
+        "MAN-lp50-3"
+      ]
+    },
+    {
+      "id": "q12",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-15",
+        "MAN-lp50-3",
+        "FIX-12"
+      ],
+      "expected": [
+        "FIX-15",
+        "MAN-lp50-3"
+      ]
+    },
+    {
+      "id": "q13",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-15",
+        "MAN-lp50-3",
+        "FIX-12"
+      ],
+      "expected": [
+        "FIX-15",
+        "MAN-lp50-3"
+      ]
+    },
+    {
+      "id": "q14",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-15",
+        "MAN-lp50-3",
+        "FIX-12"
+      ],
+      "expected": [
+        "FIX-15",
+        "MAN-lp50-3"
+      ]
+    },
+    {
+      "id": "q15",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-15",
+        "MAN-lp50-3",
+        "FIX-12"
+      ],
+      "expected": [
+        "FIX-15",
+        "MAN-lp50-3"
+      ]
+    },
+    {
+      "id": "q16",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-1",
+        "MAN-ac200-1",
+        "TKT-101",
+        "FIX-2"
+      ],
+      "expected": [
+        "FIX-1",
+        "FIX-2",
+        "MAN-ac200-1"
+      ]
+    },
+    {
+      "id": "q17",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-1",
+        "MAN-ac200-1",
+        "TKT-101",
+        "FIX-2"
+      ],
+      "expected": [
+        "FIX-1",
+        "FIX-2",
+        "MAN-ac200-1"
+      ]
+    },
+    {
+      "id": "q18",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-1",
+        "MAN-ac200-1",
+        "TKT-101",
+        "FIX-2"
+      ],
+      "expected": [
+        "FIX-1",
+        "FIX-2",
+        "MAN-ac200-1"
+      ]
+    },
+    {
+      "id": "q19",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-1",
+        "MAN-ac200-1",
+        "TKT-101",
+        "FIX-2"
+      ],
+      "expected": [
+        "FIX-1",
+        "FIX-2",
+        "MAN-ac200-1"
+      ]
+    },
+    {
+      "id": "q20",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-1",
+        "MAN-ac200-1",
+        "TKT-101",
+        "FIX-2"
+      ],
+      "expected": [
+        "FIX-1",
+        "FIX-2",
+        "MAN-ac200-1"
+      ]
+    },
+    {
+      "id": "q21",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-4",
+        "MAN-ac200-2",
+        "TKT-102",
+        "FIX-3"
+      ],
+      "expected": [
+        "FIX-3",
+        "FIX-4",
+        "MAN-ac200-2"
+      ]
+    },
+    {
+      "id": "q22",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-4",
+        "MAN-ac200-2",
+        "TKT-102",
+        "FIX-3"
+      ],
+      "expected": [
+        "FIX-3",
+        "FIX-4",
+        "MAN-ac200-2"
+      ]
+    },
+    {
+      "id": "q23",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-4",
+        "MAN-ac200-2",
+        "TKT-102",
+        "FIX-3"
+      ],
+      "expected": [
+        "FIX-3",
+        "FIX-4",
+        "MAN-ac200-2"
+      ]
+    },
+    {
+      "id": "q24",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-4",
+        "MAN-ac200-2",
+        "TKT-102",
+        "FIX-3"
+      ],
+      "expected": [
+        "FIX-3",
+        "FIX-4",
+        "MAN-ac200-2"
+      ]
+    },
+    {
+      "id": "q25",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-4",
+        "MAN-ac200-2",
+        "TKT-102",
+        "FIX-3"
+      ],
+      "expected": [
+        "FIX-3",
+        "FIX-4",
+        "MAN-ac200-2"
+      ]
+    },
+    {
+      "id": "q26",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-6",
+        "MAN-ups3k-2",
+        "TKT-103",
+        "FIX-7"
+      ],
+      "expected": [
+        "FIX-6"
+      ]
+    },
+    {
+      "id": "q27",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-6",
+        "MAN-ups3k-2",
+        "TKT-103",
+        "FIX-7"
+      ],
+      "expected": [
+        "FIX-6"
+      ]
+    },
+    {
+      "id": "q28",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-6",
+        "MAN-ups3k-2",
+        "TKT-103",
+        "FIX-7"
+      ],
+      "expected": [
+        "FIX-6"
+      ]
+    },
+    {
+      "id": "q29",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-6",
+        "MAN-ups3k-2",
+        "TKT-103",
+        "FIX-7"
+      ],
+      "expected": [
+        "FIX-6"
+      ]
+    },
+    {
+      "id": "q30",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-6",
+        "MAN-ups3k-2",
+        "TKT-103",
+        "FIX-7"
+      ],
+      "expected": [
+        "FIX-6"
+      ]
+    },
+    {
+      "id": "q31",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-8",
+        "MAN-ups3k-3",
+        "TKT-104"
+      ],
+      "expected": [
+        "FIX-8",
+        "MAN-ups3k-3"
+      ]
+    },
+    {
+      "id": "q32",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-8",
+        "MAN-ups3k-3",
+        "TKT-104"
+      ],
+      "expected": [
+        "FIX-8",
+        "MAN-ups3k-3"
+      ]
+    },
+    {
+      "id": "q33",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-8",
+        "MAN-ups3k-3",
+        "TKT-104"
+      ],
+      "expected": [
+        "FIX-8",
+        "MAN-ups3k-3"
+      ]
+    },
+    {
+      "id": "q34",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-8",
+        "MAN-ups3k-3",
+        "TKT-104",
+        "FIX-6"
+      ],
+      "expected": [
+        "FIX-8",
+        "MAN-ups3k-3"
+      ]
+    },
+    {
+      "id": "q35",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-8",
+        "MAN-ups3k-3",
+        "TKT-104"
+      ],
+      "expected": [
+        "FIX-8",
+        "MAN-ups3k-3"
+      ]
+    },
+    {
+      "id": "q36",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-9",
+        "MAN-sr500-1",
+        "TKT-105",
+        "FIX-10"
+      ],
+      "expected": [
+        "FIX-9",
+        "MAN-sr500-1"
+      ]
+    },
+    {
+      "id": "q37",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-9",
+        "MAN-sr500-1",
+        "TKT-105"
+      ],
+      "expected": [
+        "FIX-9",
+        "MAN-sr500-1"
+      ]
+    },
+    {
+      "id": "q38",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-9",
+        "MAN-sr500-1",
+        "TKT-105"
+      ],
+      "expected": [
+        "FIX-9",
+        "MAN-sr500-1"
+      ]
+    },
+    {
+      "id": "q39",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-9",
+        "MAN-sr500-1",
+        "TKT-105",
+        "FIX-10"
+      ],
+      "expected": [
+        "FIX-9",
+        "MAN-sr500-1"
+      ]
+    },
+    {
+      "id": "q40",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-9",
+        "MAN-sr500-1",
+        "TKT-105",
+        "FIX-10"
+      ],
+      "expected": [
+        "FIX-9",
+        "MAN-sr500-1"
+      ]
+    },
+    {
+      "id": "q41",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-10",
+        "MAN-sr500-2",
+        "CHAT-4",
+        "FIX-9"
+      ],
+      "expected": [
+        "FIX-10",
+        "MAN-sr500-2"
+      ]
+    },
+    {
+      "id": "q42",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-10",
+        "MAN-sr500-2",
+        "CHAT-4",
+        "FIX-9"
+      ],
+      "expected": [
+        "FIX-10",
+        "MAN-sr500-2"
+      ]
+    },
+    {
+      "id": "q43",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-10",
+        "MAN-sr500-2",
+        "CHAT-4",
+        "FIX-9"
+      ],
+      "expected": [
+        "FIX-10",
+        "MAN-sr500-2"
+      ]
+    },
+    {
+      "id": "q44",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-10",
+        "MAN-sr500-2",
+        "CHAT-4"
+      ],
+      "expected": [
+        "FIX-10",
+        "MAN-sr500-2"
+      ]
+    },
+    {
+      "id": "q45",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-10",
+        "MAN-sr500-2",
+        "CHAT-4"
+      ],
+      "expected": [
+        "FIX-10",
+        "MAN-sr500-2"
+      ]
+    },
+    {
+      "id": "q46",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ],
+      "expected": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ]
+    },
+    {
+      "id": "q47",
+      "lang": "hi",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ],
+      "expected": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ]
+    },
+    {
+      "id": "q48",
+      "lang": "ta",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ],
+      "expected": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ]
+    },
+    {
+      "id": "q49",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ],
+      "expected": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ]
+    },
+    {
+      "id": "q50",
+      "lang": "tanglish",
+      "ok": true,
+      "top1": true,
+      "got": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ],
+      "expected": [
+        "FIX-11",
+        "MAN-sr500-3"
+      ]
+    },
+    {
+      "id": "q51",
+      "lang": "hinglish",
+      "ok": true,
+      "top1": true,
+      "got": [],
+      "expected": []
+    },
+    {
+      "id": "q52",
+      "lang": "en",
+      "ok": true,
+      "top1": true,
+      "got": [],
+      "expected": []
+    }
+  ],
+  "jobs": [],
+  "audio": []
+}

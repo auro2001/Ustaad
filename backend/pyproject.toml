@@ -1,0 +1,10 @@
+[project]
+name = "ustaad-backend"
+version = "1.0.0"
+description = "Ustaad: voice-first knowledge and action agent (Gemini Live API)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

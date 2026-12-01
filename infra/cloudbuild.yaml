@@ -1,0 +1,7 @@
+# Builds backend/Dockerfile from the repository root and pushes to Artifact Registry.
+# Used by infra/deploy_cloud_run.sh:  gcloud builds submit --config infra/cloudbuild.yaml --substitutions _IMAGE=...
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "backend/Dockerfile", "-t", "${_IMAGE}", "."]
+images:
+  - "${_IMAGE}"

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "CHAT-1",
+    "client": "client-1",
+    "group": "XYZ Field Techs",
+    "machine_type": "air_compressor",
+    "date": "2026-08-12",
+    "messages": [
+      "[12/08/26, 16:02] Ravi: Acme ke line 3 compressor me fins pe poora cotton lint bhara tha, isliye trip ho raha tha",
+      "[12/08/26, 16:03] Ravi: Fan side se air blow kiya, belt bhi loose tha, tight kar diya. Ab 88 C pe chal raha hai",
+      "[12/08/26, 16:05] Arjun: Textile sites pe weekly cleaning likh do log book me"
+    ]
+  },
+  {
+    "id": "CHAT-2",
+    "client": "client-2",
+    "group": "XYZ Field Techs",
+    "machine_type": "ups",
+    "date": "2026-06-21",
+    "messages": [
+      "[21/06/26, 11:40] Meena: Tip for everyone - UPS 3kVA battery fault, never replace only one cell even though the 2019 manual says so",
+      "[21/06/26, 11:41] Meena: At Bharat Pharma I did single cell in May, failed again in three weeks. Mixed old and new cells drag each other down. Replace the full bank.",
+      "[21/06/26, 11:44] Kavya: Noted, same happened to me once"
+    ]
+  },
+  {
+    "id": "CHAT-3",
+    "client": "client-3",
+    "group": "XYZ Field Techs",
+    "machine_type": "air_compressor",
+    "date": "2026-07-03",
+    "messages": [
+      "[03/07/26, 14:10] Arjun: Low pressure on AC-200 at Delta DC Chennai was the auto drain stuck open, you can hear the hiss at the drain line",
+      "[03/07/26, 14:12] Arjun: Clean the strainer and the seat, check solenoid coil. Saved a site visit for the parts guy"
+    ]
+  },
+  {
+    "id": "CHAT-4",
+    "client": "client-3",
+    "group": "XYZ Field Techs",
+    "machine_type": "server",
+    "date": "2026-09-14",
+    "messages": [
+      "[14/09/26, 10:05] Arjun: SR-500 overtemp warnings at Delta data room. Half the drive bays had no blanking panels and a cable bundle across the front",
+      "[14/09/26, 10:07] Arjun: Put blanking panels in, moved cables to the side, inlet went from 31 C to 24 C"
+    ]
+  },
+  {
+    "id": "CHAT-5",
+    "client": "client-2",
+    "group": "XYZ Field Techs",
+    "machine_type": "label_printer",
+    "date": "2026-04-09",
+    "messages": [
+      "[09/04/26, 17:20] Meena: LP-50 skipping labels after supplier change at Bharat dispatch - hold feed till two flashes, it recalibrates",
+      "[09/04/26, 17:22] Meena: Also blow out the sensor window, lots of paper dust"
+    ]
+  }
+]

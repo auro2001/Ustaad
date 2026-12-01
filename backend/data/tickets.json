@@ -1,0 +1,80 @@
+[
+  {
+    "id": "TKT-101",
+    "client": "client-1",
+    "machine_id": "AC-LINE3",
+    "machine_type": "air_compressor",
+    "date": "2026-08-12",
+    "technician": "tech-1",
+    "title": "Compressor on line 3 tripping on high temperature",
+    "description": "Reported by Suresh Patil, maintenance head at Acme Textiles Bhiwandi plant. AC-200 on line 3 trips on thermal fault after about 40 minutes of running. Discharge temperature reached 111 C.",
+    "symptom": "compressor overheating and tripping",
+    "root_cause": "cooling fins clogged with cotton lint",
+    "resolution": "Cleaned the cooler fins with compressed air from the fan side, re-tensioned the fan belt. Ran loaded for 30 minutes, temperature settled at 88 C."
+  },
+  {
+    "id": "TKT-102",
+    "client": "client-3",
+    "machine_id": "AC-DC2",
+    "machine_type": "air_compressor",
+    "date": "2026-07-03",
+    "technician": "tech-3",
+    "title": "Low air pressure on warehouse compressor",
+    "description": "Delta Logistics Delta DC Chennai. Compressor cannot reach 7 bar, steady hiss from the receiver drain line. Site contact Ganesh Iyer.",
+    "symptom": "low discharge pressure",
+    "root_cause": "condensate drain valve stuck open",
+    "resolution": "Isolated the receiver, cleaned the auto drain strainer and valve seat, reseated the valve. Pressure reached 7.2 bar."
+  },
+  {
+    "id": "TKT-103",
+    "client": "client-2",
+    "machine_id": "UPS-LAB2",
+    "machine_type": "ups",
+    "date": "2026-06-21",
+    "technician": "tech-2",
+    "title": "UPS in QC lab beeping continuously",
+    "description": "Bharat Pharma Baddi site, QC lab UPS beeping with battery fault indicator. Dr. Nisha Rao requested urgent fix because the HPLC runs on it. One cell found at 9 V, two cells swollen.",
+    "symptom": "ups beeping continuously with battery fault",
+    "root_cause": "battery bank aged and swollen, one cell below 11 V",
+    "resolution": "Replaced the full battery bank, not a single cell. Earlier single-cell replacement on this unit failed again within three weeks. Self test passed, alarm cleared."
+  },
+  {
+    "id": "TKT-104",
+    "client": "client-4",
+    "machine_id": "UPS-PACK1",
+    "machine_type": "ups",
+    "date": "2026-09-02",
+    "technician": "tech-4",
+    "title": "Packing line PCs went down in power cut",
+    "description": "Comp4 Foods Hosur unit. During a power cut the packing line PCs lost power although the UPS showed normal. Contact Lakshmi Narayan.",
+    "symptom": "ups not switching to battery during power cut",
+    "root_cause": "battery breaker left off after battery work",
+    "resolution": "Battery breaker on rear panel was off. Switched it on, ran self test and a pull-the-plug test, load stayed up 6 minutes."
+  },
+  {
+    "id": "TKT-105",
+    "client": "client-3",
+    "machine_id": "SRV-RACK4",
+    "machine_type": "server",
+    "date": "2026-05-17",
+    "technician": "tech-3",
+    "title": "Server fan alarm after RAM upgrade",
+    "description": "Delta Logistics data room, SR-500 shows fan failure alarm on fan 3 after a memory upgrade the previous evening.",
+    "symptom": "server fan failure alarm after maintenance",
+    "root_cause": "fan module not seated after the top cover was removed",
+    "resolution": "Reseated fan module 3 until the latch clicked, fan speed reading returned, cleared the BMC alarm. No part needed."
+  },
+  {
+    "id": "TKT-106",
+    "client": "client-2",
+    "machine_id": "LP-DISPATCH",
+    "machine_type": "label_printer",
+    "date": "2026-04-09",
+    "technician": "tech-2",
+    "title": "Dispatch label printer skipping labels",
+    "description": "Bharat Pharma dispatch bay. LP-50 feeds two labels per print and prints across the gap after the label supplier changed.",
+    "symptom": "labels skipping and printing on the gap",
+    "root_cause": "label sensor not calibrated for the new label stock",
+    "resolution": "Ran media calibration by holding the feed button until two flashes, cleaned the sensor window. One label per print now."
+  }
+]

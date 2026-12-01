@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ustaad: XYZ Field Services Voice Agent</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a2129; --line:#2a343f; --txt:#e6edf3; --mut:#8b98a5; --acc:#f5a623; --ok:#3fb950; --bad:#f85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.4 system-ui,sans-serif; background:var(--bg); color:var(--txt); }
+  header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0 12px 0 0; color:var(--acc); }
+  select, button { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px 12px; font-size:14px; }
+  button.go { background:var(--acc); color:#000; border:0; font-weight:600; cursor:pointer; }
+  button.stop { background:var(--bad); color:#fff; border:0; cursor:pointer; }
+  #lat { margin-left:auto; font-variant-numeric:tabular-nums; color:var(--mut); }
+  #lat b { color:var(--ok); font-size:18px; }
+  main { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:12px; padding:12px; height:calc(100vh - 64px); }
+  @media (max-width:900px){ main{ grid-template-columns:1fr; height:auto; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; }
+  h2 { margin:0 0 8px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); }
+  .bubble { margin:6px 0; padding:8px 10px; border-radius:8px; max-width:92%; white-space:pre-wrap; }
+  .in  { background:#243447; }
+  .out { background:#2b2a1b; border-left:3px solid var(--acc); }
+  .src { border:1px solid var(--line); border-radius:6px; padding:8px; margin:6px 0; font-size:13px; }
+  .src .id { color:var(--acc); font-weight:600; }
+  .tag { font-size:11px; padding:1px 6px; border-radius:10px; background:#333; color:var(--mut); margin-left:6px; }
+  .act { font-size:13px; margin:6px 0; padding:6px 8px; border-left:3px solid var(--ok); background:#162016; }
+  .act.err { border-color:var(--bad); background:#241616; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  td, th { padding:4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  #status { color:var(--mut); font-size:13px; }
+  .hint { color:var(--mut); font-size:12px; margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ustaad</h1>
+  <label>Technician
+    <select id="tech">
+      <option>Person1 (Ravi)</option><option>Person2 (Meena)</option>
+      <option>Person3 (Arjun)</option><option selected>Person4 (Kavya)</option>
+    </select></label>
+  <label>Client site
+    <select id="client">
+      <option>Acme Textiles</option><option>Bharat Pharma</option>
+      <option>Delta Logistics</option><option selected>Comp4 Foods</option>
+    </select></label>
+  <button id="btn" class="go">Start talking</button>
+  <span id="status">idle (use headphones to avoid echo)</span>
+  <div id="lat">Latency: <b id="latv">–</b> ms</div>
+</header>
+<main>
+  <section><h2>Conversation (live transcript)</h2><div id="chat"></div></section>
+  <section>
+    <h2>Sources used</h2><div id="sources"><div class="hint">Cards appear when the agent searches.</div></div>
+    <h2 style="margin-top:14px">Agent actions</h2><div id="acts"></div>
+  </section>
+  <section>
+    <h2>Work orders</h2><table id="wo"></table>
+    <h2 style="margin-top:14px">Shared fix notes (knowledge base)</h2><table id="fx"></table>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ws, inCtx, outCtx, stream, workletNode, running = false;
+let nextTime = 0, playing = [], curIn = null, curOut = null;
+let lastVoice = 0, waitFirstAudio = false, micBuf = [];
+
+const WORKLET = `class P extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c)this.port.postMessage(c.slice(0));return true;}}registerProcessor('pcm',P);`;
+
+function bubble(kind, text) {
+  const d = document.createElement('div');
+  d.className = 'bubble ' + kind; d.textContent = text;
+  $('chat').appendChild(d); $('chat').scrollTop = 1e9; return d;
+}
+function setStatus(t) { $('status').textContent = t; }
+
+async function start() {
+  const name = $('tech').value;
+  const url = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws?technician=${encodeURIComponent(name)}&client=${encodeURIComponent($('client').value)}`;
+  inCtx = new AudioContext({ sampleRate: 16000 });
+  outCtx = new AudioContext({ sampleRate: 24000 });
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+  const blob = new Blob([WORKLET], { type: 'application/javascript' });
+  await inCtx.audioWorklet.addModule(URL.createObjectURL(blob));
+  const src = inCtx.createMediaStreamSource(stream);
+  workletNode = new AudioWorkletNode(inCtx, 'pcm');
+  workletNode.port.onmessage = e => onMic(e.data);
+  src.connect(workletNode);
+
+  setStatus('connecting...');
+  ws = new WebSocket(url); ws.binaryType = 'arraybuffer';
+  ws.onmessage = onMsg;
+  ws.onclose = () => { if (running) stop(); };
+  running = true; $('btn').textContent = 'Stop'; $('btn').className = 'stop';
+}
+
+function stop() {
+  running = false;
+  try { ws && ws.close(); } catch {}
+  try { stream && stream.getTracks().forEach(t => t.stop()); } catch {}
+  try { inCtx && inCtx.close(); outCtx && outCtx.close(); } catch {}
+  $('btn').textContent = 'Start talking'; $('btn').className = 'go'; setStatus('stopped');
+}
+
+function onMic(f32) {
+  // crude voice detector for the latency counter
+  let s = 0; for (let i = 0; i < f32.length; i++) s += f32[i] * f32[i];
+  if (Math.sqrt(s / f32.length) > 0.02) { lastVoice = performance.now(); waitFirstAudio = true; }
+  micBuf.push(f32);
+  const n = micBuf.reduce((a, b) => a + b.length, 0);
+  if (n < 1600 || !ws || ws.readyState !== 1) return;   // send ~100 ms chunks
+  const out = new Int16Array(n); let o = 0;
+  for (const b of micBuf) for (let i = 0; i < b.length; i++) out[o++] = Math.max(-1, Math.min(1, b[i])) * 0x7fff;
+  micBuf = []; ws.send(out.buffer);
+}
+
+function playChunk(buf) {
+  if (waitFirstAudio && lastVoice) {
+    $('latv').textContent = Math.round(performance.now() - lastVoice);
+    waitFirstAudio = false;
+  }
+  const i16 = new Int16Array(buf), f32 = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 0x8000;
+  const ab = outCtx.createBuffer(1, f32.length, 24000); ab.copyToChannel(f32, 0);
+  const s = outCtx.createBufferSource(); s.buffer = ab; s.connect(outCtx.destination);
+  const t = Math.max(nextTime, outCtx.currentTime); s.start(t); nextTime = t + ab.duration;
+  playing.push(s); s.onended = () => { playing = playing.filter(x => x !== s); };
+}
+function flushPlayback() { playing.forEach(s => { try { s.stop(); } catch {} }); playing = []; nextTime = 0; }
+
+function onMsg(e) {
+  if (e.data instanceof ArrayBuffer) return playChunk(e.data);
+  const m = JSON.parse(e.data);
+  if (m.type === 'ready') setStatus('listening (' + m.model + ')');
+  else if (m.type === 'error') { setStatus('error'); bubble('out', 'ERROR: ' + m.text); }
+  else if (m.type === 'in')  { if (!curIn) curIn = bubble('in', ''); curOut = null; curIn.textContent += m.text; $('chat').scrollTop = 1e9; }
+  else if (m.type === 'out') { if (!curOut) curOut = bubble('out', ''); curIn = null; curOut.textContent += m.text; $('chat').scrollTop = 1e9; }
+  else if (m.type === 'interrupted') { flushPlayback(); curOut = null; }
+  else if (m.type === 'turn_complete') { curIn = null; curOut = null; }
+  else if (m.type === 'tool') onTool(m);
+}
+
+function onTool(m) {
+  const d = document.createElement('div');
+  const err = m.result && m.result.error;
+  d.className = 'act' + (err ? ' err' : '');
+  d.textContent = `${m.name}(${JSON.stringify(m.args)}) → ${err ? err : (m.result.work_order_id || m.result.source_id || 'ok')}`;
+  $('acts').prepend(d);
+  if (m.name === 'search_knowledge' && m.result.results) {
+    $('sources').innerHTML = m.result.results.length ? '' : '<div class="hint">No sources found.</div>';
+    m.result.results.forEach(r => {
+      const c = document.createElement('div'); c.className = 'src';
+      c.innerHTML = r.type === 'manual'
+        ? `<span class="id">${esc(r.source_id)}</span><span class="tag">manual</span><br><b>${esc(r.title)}</b><br>${esc(r.excerpt)}`
+        : `<span class="id">${esc(r.source_id)}</span><span class="tag">${esc(r.where)}</span><br><b>${esc(r.symptom)}</b><br>Cause: ${esc(r.root_cause)}<br>Fix: ${esc(r.fix)}`;
+      $('sources').appendChild(c);
+    });
+  }
+  refresh();
+}
+
+async function refresh() {
+  const s = await (await fetch('/api/state')).json();
+  $('wo').innerHTML = '<tr><th>ID</th><th>Client</th><th>Machine</th><th>Issue</th><th>Pri</th></tr>' +
+    s.work_orders.map(w => `<tr><td>WO-${1000 + w.id}</td><td>${esc(w.client)}</td><td>${esc(w.machine)}</td><td>${esc(w.issue)}</td><td>${esc(w.priority)}</td></tr>`).join('');
+  $('fx').innerHTML = '<tr><th>ID</th><th>By</th><th>Symptom → Fix</th></tr>' +
+    s.fix_notes.map(f => `<tr><td>FIX-${f.id}</td><td>${esc(f.technician)}</td><td>${esc(f.symptom)} → ${esc(f.fix)}</td></tr>`).join('');
+}
+
+$('btn').onclick = () => running ? stop() : start().catch(e => { setStatus('mic/setup error'); bubble('out', 'ERROR: ' + e.message); });
+refresh();
+</script>
+</body>
+</html>
